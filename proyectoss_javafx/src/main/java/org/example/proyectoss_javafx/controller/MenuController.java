@@ -4,6 +4,11 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import org.example.proyectoss_javafx.HelloApplication;
+import java.io.IOException;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -33,6 +38,9 @@ public class MenuController implements Initializable {
 
     @FXML
     private BorderPane borderGeneral;
+
+    @FXML
+    private Hyperlink linkCerrarSesion;
 
     @FXML
     private Button btnBuscar;
@@ -162,6 +170,18 @@ public class MenuController implements Initializable {
             }else {
                 biblioteca.getFavoritos().remove(libro);
                 listViewFav.getSelectionModel().select(null);
+            }
+        });
+
+        linkCerrarSesion.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("login-view.fxml"));
+                Stage stage = new Stage();
+                stage.setScene(new Scene(loader.load()));
+                stage.show();
+                ((Stage) linkCerrarSesion.getScene().getWindow()).close();
+            } catch (IOException e) {
+                alertCreation.crearError("Error", "Error en la carga de la escena");
             }
         });
 

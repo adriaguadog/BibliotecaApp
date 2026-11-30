@@ -66,8 +66,8 @@ public class FormController implements Initializable {
 
     private DropShadow shadow;
 
-    private ToggleGroup toggle;//para controlar que cuando se seleccione un radio se deseleccione
-    //el otro
+    @FXML
+    private ToggleGroup toggle;
 
     private AlertCreation alertCreation;
 
@@ -82,9 +82,9 @@ public class FormController implements Initializable {
 
     private void initGUI() {
         //configuraciones presentes de primeras
-        toggle.getToggles().addAll(radioHombre, radioMujer);
         radioHombre.setSelected(true);//seleccionado por defecto
         spinnerEdad.setValueFactory(modelEdad);
+        spinnerEdad.getEditor().setPromptText("introduce tu edad");
     }
 
     public void actions(){
@@ -144,7 +144,6 @@ public class FormController implements Initializable {
         //para inicializar todos los elementos que no sean graficos
         alertCreation=new AlertCreation();
         shadow=new DropShadow();
-        toggle=new ToggleGroup();
         modelEdad=new SpinnerValueFactory.IntegerSpinnerValueFactory(0,110,1);//minimo maximo e incremento
     }
 
